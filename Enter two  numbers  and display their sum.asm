@@ -1,3 +1,4 @@
+; write a program that inputas two numbers from user and display their sum
 cout macro str
     mov ah,09h
     lea dx,str
@@ -8,36 +9,33 @@ endm
 .data
 msg1 db "Enter a  number: ","$"
 msg2 db "Enter another  number: ","$"
-msg3 db "The sum is: ","$"
+msg3 db "Their Sum is : ","$"
 .code
 main proc
     mov ax,@data
     mov Ds,ax
-    call addanddisplay
+    call addition
     mov ah,04ch
     int 21h
 main endp
-addanddisplay proc
+addition proc
     cout msg1
     mov ah,01h
     int 21h
-    sub al,30h
     mov bl,al
     call newline
     cout msg2
     mov ah,01h
-    int 21h
-    sub al,30h
-    mov cl,al
+    int 21h 
+    add bl,al
+    sub bl,48
     call newline
     cout msg3
-    add bl,cl
-    add bl,30h
     mov dl,bl
     mov ah,02h
     int 21h
     ret
-addanddisplay endp
+addition endp
 newline proc
     mov dl,10
     mov ah,02h
@@ -47,4 +45,4 @@ newline proc
     int 21h  
     ret
 newline endp
-End
+End 

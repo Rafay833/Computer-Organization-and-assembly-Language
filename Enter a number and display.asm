@@ -1,3 +1,4 @@
+;Write a program that gets a number from the user and display. 
 cout macro str
     mov ah,09h
     lea dx,str
